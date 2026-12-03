@@ -252,7 +252,7 @@
 /* 카드 전체 배치 */
 .profile_info {
   position: absolute;
-  top: 33%;
+  top: 28%;
   left: 62%;
   transform: translateX(-50%);
 
@@ -312,7 +312,7 @@
 .info_group > p {
   position: relative;
 
-  margin-bottom: 35px;
+  margin-bottom: 20px;
 
   font-family: var(--IBM-Plex-Sans);
   font-size: 32px;
@@ -432,24 +432,25 @@
 ========================= */
 
 .group3 ul {
-  gap: 13px;
+  gap: 10px;
 }
-
 
 .group3 ul li {
   width: 100%;
+  min-height: 38px;
+  height: 38px;
+  flex-shrink: 0;
 }
-
 
 .group3 ul li a {
   display: flex;
   align-items: center;
+  justify-content: space-between;
 
   width: 100%;
-  height: 44px;
+  height: 38px;
 
   box-sizing: border-box;
-
   padding: 0 18px;
 
   border-radius: 22px;
@@ -457,18 +458,36 @@
   background: rgba(255, 255, 255, 0.20);
 
   color: var(--w-color);
+  font-size: 17px;
 
   text-decoration: none;
+  pointer-events: auto;
 
   transition:
     background 0.25s ease,
     transform 0.25s ease;
 }
 
+/* 화살표 */
+.group3 ul li a span {
+  font-size: 13px;
+}
 
+/* All Projects 강조 */
+.group3 ul li.all-projects a {
+  background: rgba(110, 110, 200, 0.5);
+  font-weight: 500;
+}
+
+/* 마우스 hover */
 .group3 ul li a:hover {
-  background: rgba(255, 255, 255, 0.32);
+ background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   transform: translateX(4px);
+}
+
+.group3 ul li.all-projects a:hover {
+  background: rgba(110, 110, 200, 0.7);
 }
 
 
@@ -618,4 +637,6 @@ button {
     display: none;
   }
 }
+
+
 
