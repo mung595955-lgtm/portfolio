@@ -3,210 +3,909 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="코스매틱 브랜드 사이트 입니다">
-    <meta name="keywords" content="cosmetic, 화장품, 쇼핑몰, 브랜드">
-    <meta name="author" content="yulssem">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cosmetic</title>
-    <link rel="shortcut icon" href="asset/favicon.ico" type="image/x-icon">
+
+    <meta name="description"
+        content="MELT — 피부에 녹아드는 투명한 수분에서 영감을 받은 컨템포러리 스킨케어 브랜드입니다.">
+
+    <meta name="keywords"
+        content="MELT, skincare, serum, cosmetic, hydration, beauty">
+
+    <meta name="author" content="MELT">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>MELT — Into Your Skin</title>
+
+    <link rel="shortcut icon"
+        href="img/favicon.ico"
+        type="image/x-icon">
+
+
+    <!-- FONT : Cormorant Garamond -->
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+
+    <!-- FONT : Pretendard -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+
+    <!-- CSS -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/main_style.css">
     <link rel="stylesheet" href="css/media.css">
-    <script src="https://kit.fontawesome.com/672e368b20.js" crossorigin="anonymous"></script>
+
+
+    <!-- ICON -->
+    <script src="https://kit.fontawesome.com/672e368b20.js"
+        crossorigin="anonymous">
+    </script>
+
+
+    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
     <script src="js/common.js"></script>
+
 </head>
 
+
 <body>
+
+
+    <!-- ========================================
+        BACKGROUND VIDEO
+    ========================================= -->
+
     <figure class="vid">
-        <video src="asset/vid.mp4" autoplay muted loop></video>
-    </figure><!-- //.vid -->
+
+        <!-- PRODUCT VIDEO -->
+        <video
+            class="bg-video video1 active"
+            src="asset/b1.mp4"
+            autoplay
+            muted
+            playsinline
+            preload="auto">
+        </video>
+
+
+        <!-- BOTANICAL VIDEO -->
+        <video
+            class="bg-video video2"
+            src="asset/b2.mp4"
+            muted
+            playsinline
+            preload="auto">
+        </video>
+
+    </figure>
+
+
+
+    <!-- ========================================
+        HEADER
+    ========================================= -->
+
     <header>
+
+
+        <!-- FULL MENU -->
+
         <div class="fix">
+
+
             <div class="img_box">
-                <em>yulcell</em>
-                <p>Keep your beauty<br>
-                    for a long time.</p>
-            </div><!-- //.img_box -->
-            <div class="gnb">
-                <ul>
-                    <li><a href="#">Brand</a>
-                        <ul class="sub">
-                            <li><a href="#">루이셀</a></li>
-                            <li><a href="#">로코블란코</a></li>
-                            <li><a href="#">그리앙스</a></li>
-                        </ul><!-- //.sub -->
-                    </li>
-                    <li><a href="#">Products</a>
-                        <ul class="sub">
-                            <li><a href="#">전체보기</a></li>
-                            <li><a href="#">미백라인</a></li>
-                            <li><a href="#">수분라인</a></li>
-                            <li><a href="#">주름라인</a></li>
-                            <li><a href="#">Special Edition</a></li>
-                        </ul><!-- //.sub -->
-                    </li>
-                    <li><a href="#">OEM/ODM</a>
-                        <ul class="sub">
-                            <li><a href="#">프로세스</a></li>
-                            <li><a href="#">R&D</a></li>
-                            <li><a href="#">제조공정</a></li>
-                            <li><a href="#">Farm</a></li>
-                            <li><a href="#">글로벌네트워크</a></li>
-                        </ul><!-- //.sub -->
-                    </li>
-                    <li><a href="#">Contact</a>
-                        <ul class="sub">
-                            <li><a href="#">Contact</a></li>
-                        </ul><!-- //.sub -->
-                    </li>
-                </ul>
-            </div><!-- //.gnb -->
-        </div><!-- //.fix -->
-        <div class="inner">
-            <h1><a href="#">yulcell</a></h1>
-            <nav>
-                <ul>
-                    <li><a href="#">BRAND</a></li>
-                    <li><a href="#">PRODUCTS</a></li>
-                    <li><a href="#">OEM/ODM</a></li>
-                    <li><a href="#">CONTACT</a></li>
-                </ul>
-            </nav>
-            <div class="lang">
-                <ul>
-                    <li><a href="#">KOR</a></li>
-                    <li><a href="#">ENG</a></li>
-                    <li><a href="#">JPN</a></li>
-                </ul>
-            </div><!-- //.lang -->
-            <div class="ham">
-                <ul>
-                    <li></li>
-                    <li></li>
-                    <li></li>
-                </ul>
-            </div><!-- //.ham -->
-        </div><!-- //.inner -->
-    </header>
-    <main class="wrap">
-        <section class="main_visual">
-            <div class="inner">
-                <h2>yulcell</h2>
-            </div><!-- //.inner -->
-        </section><!-- //.main_visual -->
-        <section class="brand_story">
-            <div class="inner">
-                <div class="img_box"></div>
-                <h3>Cosmetics<br>with Nature</h3>
-                <div class="txt_box">
-                    <strong>자연에서 찾은<br>순수한 아름다움의 비밀</strong>
-                    <a href="#" class="more">
-                        <div class="plus"></div>BRAND STORY
-                    </a>
-                </div><!-- //.txt_box -->
-            </div><!-- //.inner -->
-        </section><!-- //.brand_story -->
-        <section class="best_product">
-            <div class="inner">
-                <h3>Best Product</h3>
-                <div class="txt_box">
-                    <strong>그 시절 그대로,<br>
-                        변하지 않는 아름다움을<br>
-                        만들어보세요</strong>
-                    <a href="#" class="more">
-                        <div class="plus"></div>product
-                    </a>
-                </div><!-- //.txt_box -->
-                <div class="right_box">
-                    <ul>
-                        <li><a href="#">
-                                <strong>YULCELLRNO</strong>
-                                <span>율셀르노 EGF 세럼1</span>
-                                <em>96,000 won</em>
-                            </a></li>
-                        <li><a href="#">
-                                <strong>YULCELLRNO</strong>
-                                <span>율셀르노 EGF 세럼2</span>
-                                <em>96,000 won</em>
-                            </a></li>
-                        <li><a href="#">
-                                <strong>YULCELLRNO</strong>
-                                <span>율셀르노 EGF 세럼3</span>
-                                <em>96,000 won</em>
-                            </a></li>
-                        <li><a href="#">
-                                <strong>YULCELLRNO</strong>
-                                <span>율셀르노 EGF 세럼4</span>
-                                <em>96,000 won</em>
-                            </a></li>
-                    </ul>
-                </div><!-- //.right_box -->
-            </div><!-- //.inner -->
-        </section><!-- //.best_product -->
-        <section class="our_business">
-            <div class="inner">
-                <h3>Our<br>Business</h3>
-                <div class="list">
-                    <ul>
-                        <li><a href="#">
-                                <h4>R&D</h4>
-                                <p>오래도록 순수한 아름다움을 원하시는 고객을 위해<br>창의적이고 지속적인 연구개발로 인체에 가장 적합한 고기능성 제품을 제안합니다.</p>
-                            </a></li>
-                        <li><a href="#">
-                                <h4>OEM/ODM</h4>
-                                <p>오래도록 순수한 아름다움을 원하시는 고객을 위해<br>창의적이고 지속적인 연구개발로 인체에 가장 적합한 고기능성 제품을 제안합니다.</p>
-                            </a></li>
-                        <li><a href="#">
-                                <h4>ECO Farm</h4>
-                                <p>오래도록 순수한 아름다움을 원하시는 고객을 위해<br>창의적이고 지속적인 연구개발로 인체에 가장 적합한 고기능성 제품을 제안합니다.</p>
-                            </a></li>
-                    </ul>
-                </div><!-- //.list -->
-            </div><!-- //.inner -->
-        </section><!-- //.our_business -->
-        <section class="instargram">
-            <div class="inner">
-                <p>@rooicell_official</p>
-                <h3>Instagram</h3>
-                <div class="list">
-                    <ul>
-                        <li><a href="#"><img src="img/sns1.jpg" alt=""></a></li>
-                        <li><a href="#"><img src="img/sns2.jpg" alt=""></a></li>
-                        <li><a href="#"><img src="img/sns3.jpg" alt=""></a></li>
-                        <li><a href="#"><img src="img/sns4.jpg" alt=""></a></li>
-                        <li><a href="#"><img src="img/sns5.jpg" alt=""></a></li>
-                    </ul>
-                </div><!-- //.list -->
-            </div><!-- //.inner -->
-        </section><!-- //.instargram -->
-        <footer>
-            <div class="inner">
-                <div class="logo">
-                    yulcell
-                </div><!-- //.logo -->
-                <ul>
-                    <li>(주)율컴퍼니회장 : 최율희</li>
-                    <li>사업자등록번호 : 000-00-000000</li>
-                    <li>통신판매업 신고번호 : 제 2025-00호</li>
-                    <li>주소 : 서울특별시 서초구 서초대로77길 41(대동2빌딩 5,9,10층)</li>
-                    <li>제품문의 : 0000-0000</li>
-                    <li>FAX : 000-000-0000</li>
-                    <li>E-mail : yul_ssem@yul.co.kr</li>
-                </ul>
-                <ul class="sns">
-                    <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-square-instagram"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                </ul><!-- //.sns -->
+
+                <em>MELT</em>
+
+                <p>
+                    Melt into your skin.<br>
+                    Stay in your moment.
+                </p>
+
             </div>
+
+
+            <div class="gnb">
+
+                <ul>
+
+
+                    <!-- PHILOSOPHY -->
+
+                    <li>
+
+                        <a href="#">
+                            Philosophy
+                        </a>
+
+                        <ul class="sub">
+
+                            <li>
+                                <a href="#">
+                                    Our Story
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    The Philosophy
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    Transparency
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+
+                    <!-- ESSENCE -->
+
+                    <li>
+
+                        <a href="#">
+                            Essence
+                        </a>
+
+                        <ul class="sub">
+
+                            <li>
+                                <a href="#">
+                                    MELT Serum
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    Formula
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    Texture
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+
+                    <!-- EXPERIENCE -->
+
+                    <li>
+
+                        <a href="#">
+                            Experience
+                        </a>
+
+                        <ul class="sub">
+
+                            <li>
+                                <a href="#">
+                                    Liquid
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    Botanical
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    Sensory
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+
+                    <!-- ARCHIVE -->
+
+                    <li>
+
+                        <a href="#">
+                            Archive
+                        </a>
+
+                        <ul class="sub">
+
+                            <li>
+                                <a href="#">
+                                    Visual Studies
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    Campaign
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MAIN HEADER -->
+
+        <div class="inner">
+
+
+            <h1>
+                <a href="#">
+                    MELT
+                </a>
+            </h1>
+
+
+            <nav>
+
+                <ul>
+
+                    <li>
+                        <a href="#">
+                            PHILOSOPHY
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            ESSENCE
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            EXPERIENCE
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            ARCHIVE
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <div class="lang">
+
+                <ul>
+
+                    <li>
+                        <a href="#">
+                            KOR
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            ENG
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="ham">
+
+                <ul>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+
+            </div>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ========================================
+        MAIN
+    ========================================= -->
+
+    <main class="wrap">
+
+
+
+        <!-- ====================================
+            HERO
+        ===================================== -->
+
+        <section class="main_visual">
+
+            <div class="inner">
+
+
+                <p class="hero-copy">
+                    A QUIET RITUAL OF HYDRATION
+                </p>
+
+
+                <h2>
+                    MELT
+                </h2>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================
+            PHILOSOPHY
+        ===================================== -->
+
+        <section class="brand_story">
+
+            <div class="inner">
+
+
+                <!-- BOTANICAL IMAGE -->
+
+                <div class="img_box">
+                </div>
+
+
+                <h3>
+                    Melt into<br>
+                    Pure Hydration
+                </h3>
+
+
+                <div class="txt_box">
+
+
+                    <strong>
+                        피부에 닿는 순간,<br>
+                        투명하게 스며드는 수분.
+                    </strong>
+
+
+                    <a href="#"
+                        class="more">
+
+                        <div class="plus">
+                        </div>
+
+                        OUR PHILOSOPHY
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================
+            THE ESSENCE
+        ===================================== -->
+
+        <section class="best_product">
+
+            <div class="inner">
+
+
+                <h3>
+                    The Essence
+                </h3>
+
+
+
+                <!-- LEFT TEXT -->
+
+                <div class="txt_box">
+
+
+                    <strong>
+                        가볍게 스며들고,<br>
+                        오래도록 머무는<br>
+                        투명한 수분.
+                    </strong>
+
+
+                    <a href="#"
+                        class="more">
+
+                        <div class="plus">
+                        </div>
+
+                        DISCOVER MELT
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- PRODUCT VISUAL -->
+
+                <div class="right_box">
+
+                    <ul>
+
+
+                        <!-- 01 ESSENCE -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <strong>
+                                    01 / ESSENCE
+                                </strong>
+
+                                <span>
+                                    Pure Hydration
+                                </span>
+
+                                <em>
+                                    MELT Serum
+                                </em>
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 02 LIQUID -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <strong>
+                                    02 / LIQUID
+                                </strong>
+
+                                <span>
+                                    Weightless Texture
+                                </span>
+
+                                <em>
+                                    MELT Serum
+                                </em>
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 03 REFRACTION -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <strong>
+                                    03 / REFRACTION
+                                </strong>
+
+                                <span>
+                                    Transparent Beauty
+                                </span>
+
+                                <em>
+                                    MELT Serum
+                                </em>
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 04 TEXTURE -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <strong>
+                                    04 / TEXTURE
+                                </strong>
+
+                                <span>
+                                    Melt Into Skin
+                                </span>
+
+                                <em>
+                                    MELT Serum
+                                </em>
+
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================
+            EXPERIENCE
+        ===================================== -->
+
+        <section class="our_business">
+
+            <div class="inner">
+
+
+                <h3>
+                    The MELT<br>
+                    Experience
+                </h3>
+
+
+
+                <div class="list">
+
+                    <ul>
+
+
+                        <!-- FORMULA -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <h4>
+                                    FORMULA
+                                </h4>
+
+                                <p>
+                                    피부 위에서 무게감 없이 녹아드는
+                                    크리스털 클리어 포뮬러.<br>
+
+                                    수분의 본질에 집중한
+                                    MELT만의 투명한 텍스처를 경험해보세요.
+                                </p>
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- BOTANICAL -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <h4>
+                                    BOTANICAL
+                                </h4>
+
+                                <p>
+                                    물과 자연이 만나는 가장 조용한 순간에서
+                                    시작된 영감.<br>
+
+                                    섬세한 보태니컬 무드와
+                                    맑은 수분감을 담았습니다.
+                                </p>
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- SENSORY -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <h4>
+                                    SENSORY
+                                </h4>
+
+                                <p>
+                                    닿는 순간 부드럽게 퍼지고
+                                    흔적 없이 스며드는 감각.<br>
+
+                                    피부에는 수분과 은은한 빛만 남습니다.
+                                </p>
+
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================
+            VISUAL ARCHIVE
+        ===================================== -->
+
+        <section class="instargram">
+
+            <div class="inner">
+
+
+                <p>
+                    MELT / VISUAL STUDIES
+                </p>
+
+
+                <h3>
+                    Visual Archive
+                </h3>
+
+
+
+                <div class="list">
+
+                    <ul>
+
+
+                        <!-- 01 -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <img
+                                    src="img/f1.png"
+                                    alt="MELT botanical visual">
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 02 -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <img
+                                    src="img/f2.png"
+                                    alt="MELT serum texture">
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 03 -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <img
+                                    src="img/f3.png"
+                                    alt="MELT product study">
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 04 -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <img
+                                    src="img/f4.png"
+                                    alt="MELT skin study">
+
+                            </a>
+
+                        </li>
+
+
+
+                        <!-- 05 -->
+
+                        <li>
+
+                            <a href="#">
+
+                                <img
+                                    src="img/f5.png"
+                                    alt="MELT liquid study">
+
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================
+            FOOTER
+        ===================================== -->
+
+        <footer>
+
+
+            <div class="inner">
+
+
+                <div class="logo">
+                    MELT
+                </div>
+
+
+
+                <ul>
+
+                    <li>
+                        MELT — CONTEMPORARY SKINCARE
+                    </li>
+
+                    <li>
+                        SEOUL, SOUTH KOREA
+                    </li>
+
+                    <li>
+                        A STUDY OF WATER, LIGHT AND SKIN
+                    </li>
+
+                    <li>
+                        CONTACT : hello@melt-beauty.com
+                    </li>
+
+                </ul>
+
+
+
+                <ul class="sns">
+
+
+                    <!-- INSTAGRAM -->
+
+                    <li>
+
+                        <a href="#"
+                            aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram">
+                            </i>
+
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- PINTEREST -->
+
+                    <li>
+
+                        <a href="#"
+                            aria-label="Pinterest">
+
+                            <i class="fa-brands fa-pinterest-p">
+                            </i>
+
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- YOUTUBE -->
+
+                    <li>
+
+                        <a href="#"
+                            aria-label="Youtube">
+
+                            <i class="fa-brands fa-youtube">
+                            </i>
+
+                        </a>
+
+                    </li>
+
+
+                </ul>
+
+
+            </div>
+
+
+
             <div class="bottom">
-                <p>Copyright © 2025 yulssem CO. LTD All Rights Reserved.</p>
-            </div><!-- //.bottom -->
+
+                <p>
+                    © 2026 MELT. ALL RIGHTS RESERVED.
+                </p>
+
+            </div>
+
+
         </footer>
+
+
     </main>
+
+
 </body>
 
 </html>

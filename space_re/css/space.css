@@ -862,8 +862,42 @@ html {
 /* BOBISSUE */
 .bobissue-card .project_img img {
   position: absolute;
-  left: 55px;
-  top: 230px;
+  left: -22px;
+  top: 200px;
+}
+
+.cloud-card .project_img img{
+    position: absolute;
+  left: 50px;
+  top: 170px;
+  width: 85% !important;
+  height: auto !important;
+}
+
+
+/* GUIDE SIGN 이미지 */
+.guide-card .project_img img {
+  position: absolute;
+  left: 50px;
+  top: 190px;
+  width: 85% !important;
+  height: auto !important;
+}
+
+/* GUIDE SIGN 단일 버튼 */
+.guide-card .btn {
+  width: 100%;
+}
+
+.guide-card .btn > a {
+  width: 100%;
+}
+
+.guide-card .prototype {
+  width: 100%;
+  height: 55px;
+  border-radius: 0 0 20px 20px;
+  
 }
 
 /* BLOOP */
@@ -1128,6 +1162,11 @@ section {
 /* ON 상태 */
 .filter-icon.active {
   fill: #008CFF;
+}
+
+.cloudbit-icon {
+  transform: scale(1);
+  transform-origin: center;
 }
 
 /* OFF 상태 */

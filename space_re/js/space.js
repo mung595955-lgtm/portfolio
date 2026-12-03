@@ -1014,48 +1014,102 @@ introSkip?.classList.add("is-hidden");
     PROJECT SWIPER
  ===================================================== */
 
-  const projectSwiper = new Swiper(".project_con", {
+const projectWrapper =
+  document.querySelector(".project_con .swiper-wrapper");
+
+const projectCards = Array.from(
+  projectWrapper.querySelectorAll(".swiper-slide")
+);
+
+let projectSwiper;
+
+function initProjectSwiper() {
+
+  const originalSlides = Array.from(projectWrapper.children);
+
+if (originalSlides.length > 1 && originalSlides.length < 4) {
+  originalSlides.forEach((slide) => {
+    projectWrapper.appendChild(slide.cloneNode(true));
+  });
+}
+
+const count = projectWrapper.children.length;
+  projectSwiper = new Swiper(".project_con", {
     slidesPerView: 1,
     spaceBetween: 80,
     speed: 600,
 
-    loop: true,
-    rewind: false,
+loop: count > 1,
+rewind: false,
+watchOverflow: false,
 
-    autoplay: {
-      delay: 1300,
-      disableOnInteraction: false
-    },
+autoplay: {
+  delay: 1300,
+  disableOnInteraction: false,
+  stopOnLastSlide: false
+},
 
-    pagination: {
-      el: ".project-pagination",
-      clickable: true
+pagination: {
+  el: ".project-pagination",
+  type: "custom",
+
+  renderCustom: function (swiper) {
+
+    const total = originalSlides.length;
+    const current = swiper.realIndex % total;
+
+    let html = "";
+
+    for (let i = 0; i < total; i++) {
+      html += '<span class="swiper-pagination-bullet' +
+        (i === current ? ' swiper-pagination-bullet-active' : '') +
+        '" data-index="' + i + '"></span>';
     }
-  });
 
-  /* 여기 추가 */
-const projectCards =
-  document.querySelectorAll(".project_con .swiper-slide");
+    return html;
+  }
+}
+  });
+}
+
+initProjectSwiper();
+
+document.querySelector(".project-pagination")
+  ?.addEventListener("click", (e) => {
+
+    const bullet = e.target.closest("[data-index]");
+
+    if (!bullet) return;
+
+    projectSwiper.slideToLoop(
+      Number(bullet.dataset.index)
+    );
+
+  });
 
 projectCards.forEach((card) => {
 
   card.addEventListener("mouseenter", () => {
-    projectSwiper.autoplay.stop();
+    projectSwiper.autoplay?.stop();
   });
 
   card.addEventListener("mouseleave", () => {
-    projectSwiper.autoplay.start();
+    if (projectWrapper.children.length > 1) {
+      projectSwiper.autoplay?.start();
+    }
   });
 
-  document.querySelector(".project-arrow-prev")?.addEventListener("click", () => {
-projectSwiper.slidePrev();
 });
 
-document.querySelector(".project-arrow-next")?.addEventListener("click", () => {
-projectSwiper.slideNext();
-});
+document.querySelector(".project-arrow-prev")
+  ?.addEventListener("click", () => {
+    projectSwiper.slidePrev();
+  });
 
-});
+document.querySelector(".project-arrow-next")
+  ?.addEventListener("click", () => {
+    projectSwiper.slideNext();
+  });
 
   /* =====================================================
      PROJECT FILTER
@@ -1244,137 +1298,18 @@ projectSwiper.slideNext();
    SWIPER FILTER
 ========================= */
 
-projectSwiper.autoplay.stop();
+projectSwiper.autoplay?.stop();
 
-/* loop 해제 */
-projectSwiper.loopDestroy();
+projectSwiper.destroy(true, true);
 
-/* 필터에 맞는 카드만 표시 */
-projectItems.forEach((item) => {
-
-  const category = item.dataset.category;
-
-  const isVisible =
-    filter === "all" ||
-    category === filter;
-
-  item.classList.toggle("filter-hidden", !isVisible);
-
+const filteredCards = projectCards.filter((card) => {
+  return filter === "all" ||
+    card.dataset.category === filter;
 });
 
-/* Swiper 다시 계산 */
-projectSwiper.updateSlides();
-projectSwiper.updateSize();
-projectSwiper.updateProgress();
-projectSwiper.updateSlidesClasses();
+projectWrapper.replaceChildren(...filteredCards);
 
-/* 현재 보이는 프로젝트 개수 */
-const visibleSlides = Array.from(projectItems).filter(
-  item => !item.classList.contains("filter-hidden")
-);
-
-const visibleCount = visibleSlides.length;
-
-
-/* =========================
-   PAGINATION
-========================= */
-
-const pagination =
-  document.querySelector(".project-pagination");
-
-function makeProjectPagination() {
-
-  if (!pagination) return;
-
-  pagination.innerHTML = "";
-
-  visibleSlides.forEach((slide, index) => {
-
-    const bullet =
-      document.createElement("span");
-
-    bullet.className =
-      "swiper-pagination-bullet";
-
-    if (index === 0) {
-      bullet.classList.add(
-        "swiper-pagination-bullet-active"
-      );
-    }
-
-    /* 동그라미 클릭 */
-    bullet.addEventListener("click", () => {
-      projectSwiper.slideToLoop(index);
-    });
-
-    pagination.appendChild(bullet);
-  });
-}
-
-
-/* active 동그라미 변경 */
-function updateProjectPagination() {
-
-  if (!pagination) return;
-
-  const bullets =
-    pagination.querySelectorAll(
-      ".swiper-pagination-bullet"
-    );
-
-  let currentIndex = 0;
-
-  const activeSlide =
-    projectSwiper.slides[
-      projectSwiper.activeIndex
-    ];
-
-  if (activeSlide) {
-
-    const visibleIndex =
-      visibleSlides.indexOf(activeSlide);
-
-    if (visibleIndex >= 0) {
-      currentIndex = visibleIndex;
-    }
-  }
-
-  bullets.forEach((bullet, index) => {
-
-    bullet.classList.toggle(
-      "swiper-pagination-bullet-active",
-      index === currentIndex
-    );
-
-  });
-}
-
-
-projectSwiper.on("slideChange", () => {
-  updateProjectPagination();
-});
-
-/* 프로젝트가 있는 경우 */
-if (visibleCount > 0) {
-
-  projectSwiper.loopCreate();
-  projectSwiper.update();
-
-  projectSwiper.slideToLoop(0, 0);
-
-  makeProjectPagination();
-  updateProjectPagination();
-
-  projectSwiper.autoplay.start();
-
-} else {
-
-  if (pagination) {
-    pagination.innerHTML = "";
-  }
-
-}
+initProjectSwiper();
 
       }
     );

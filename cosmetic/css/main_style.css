@@ -1,348 +1,888 @@
 @charset "utf-8";
 
+
+/* ==================================================
+   MELT DESIGN SYSTEM
+================================================== */
+
+:root {
+    --melt-serif: "Cormorant Garamond", serif;
+    --melt-sans: "Pretendard", sans-serif;
+
+    --melt-white: #f8f7f3;
+    --melt-ivory: #eeeae2;
+    --melt-glass: rgba(255, 255, 255, 0.12);
+    --melt-line: rgba(255, 255, 255, 0.5);
+    --melt-dark: #252522;
+}
+
+
+/* ==================================================
+   BASE
+================================================== */
+
+body {
+    font-family: var(--melt-sans);
+    background: var(--melt-ivory);
+}
+
+
+/* ==================================================
+   BACKGROUND FILM
+================================================== */
+
 figure.vid {
     width: 100%;
     height: 100%;
+
     position: fixed;
     left: 0;
     top: 0;
+
+    overflow: hidden;
+
+    background: #dedbd3;
 }
+
 
 figure.vid video {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    opacity: 0;
+
+    transform: scale(1.025);
+
+    transition:
+        opacity 1.2s ease-in-out,
+        transform 6s ease-out;
 }
+
+
+figure.vid video.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* 영상 위 아주 약한 필름 레이어 */
+
+figure.vid::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(15, 18, 20, 0.08) 0%,
+            rgba(15, 18, 20, 0) 35%,
+            rgba(15, 18, 20, 0.08) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   MAIN
+================================================== */
 
 main.wrap {
     position: relative;
     padding-top: 80px;
 }
 
+
+/* ==================================================
+   TYPOGRAPHY
+================================================== */
+
 main h2 {
-    font-family: var(--Roboto-serif);
-    font-size: 17rem;
-    color: var(--w-color);
-    font-weight: 400;
-    letter-spacing: 0.3rem;
-    opacity: .8;
+    font-family: var(--melt-serif);
+
+    font-size: clamp(12rem, 19vw, 23rem);
+    font-weight: 300;
+
+    line-height: 0.72;
+
+    letter-spacing: -0.065em;
+
+    color: var(--melt-white);
+
+    opacity: 0.95;
 }
 
+
 main h3 {
-    font-family: var(--Playfair);
-    font-size: 12rem;
-    color: var(--w-color);
-    font-weight: 500;
-    text-shadow: 0 0 10px rgba(54, 5, 5, 0.41);
+    font-family: var(--melt-serif);
+
+    font-size: clamp(7rem, 10vw, 13rem);
+    font-weight: 300;
+
+    line-height: 0.82;
+
+    letter-spacing: -0.055em;
+
+    color: var(--melt-white);
+
     position: relative;
 }
 
+
 main strong {
-    color: var(--w-color);
+    color: var(--melt-white);
 }
+
+
+/* ==================================================
+   HERO
+================================================== */
 
 .main_visual {
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - 80px);
+
     display: flex;
     align-items: flex-end;
-    /* background: #ccc; */
+
+    padding-bottom: 7vh;
 }
 
-/* more */
+
+.main_visual .inner {
+    position: relative;
+}
+
+
+.hero-copy {
+    margin-bottom: 32px;
+
+    padding-left: 8px;
+
+    font-family: var(--melt-sans);
+
+    font-size: 1rem;
+    font-weight: 400;
+
+    letter-spacing: 0.28em;
+
+    color: rgba(255, 255, 255, 0.86);
+}
+
+
+/* ==================================================
+   MORE BUTTON
+================================================== */
+
 a.more {
     display: flex;
     align-items: center;
-    gap: 40px;
-    font-family: var(--Playfair);
-    font-weight: 800;
-    letter-spacing: 2px;
-    font-size: 2rem;
-    color: var(--w-color);
+
+    gap: 24px;
+
+    width: fit-content;
+
+    font-family: var(--melt-sans);
+
+    font-weight: 400;
+
+    letter-spacing: 0.16em;
+
+    font-size: 1.05rem;
+
+    color: var(--melt-white);
+
+    text-transform: uppercase;
 }
+
 
 a.more .plus {
-    width: 70px;
-    height: 70px;
+    width: 54px;
+    height: 54px;
+
     border-radius: 50%;
-    border: 1px solid var(--w-color);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
     position: relative;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(6px);
+
+    transition:
+        transform 0.5s ease,
+        background 0.5s ease;
 }
+
+
+a.more:hover .plus {
+    transform: rotate(90deg);
+
+    background: rgba(255, 255, 255, 0.15);
+}
+
 
 a.more .plus::before {
-    content: '';
+    content: "";
+
     display: block;
-    width: 26px;
+
+    width: 18px;
     height: 1px;
-    background: var(--w-color);
+
+    background: var(--melt-white);
+
     position: absolute;
+
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
 }
 
+
 a.more .plus::after {
-    content: '';
+    content: "";
+
     display: block;
+
     width: 1px;
-    height: 26px;
-    background: var(--w-color);
+    height: 18px;
+
+    background: var(--melt-white);
+
     position: absolute;
+
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
 }
+
+
+/* ==================================================
+   TEXT
+================================================== */
 
 .txt_box strong {
     display: block;
-    line-height: 1.6;
-    margin-block-start: 8vh;
+
+    line-height: 1.8;
+
+    margin-block-start: 7vh;
     margin-block-end: 5vh;
-    font-size: 1.7rem;
+
+    font-family: var(--melt-sans);
+
+    font-size: 1.45rem;
+    font-weight: 300;
+
+    letter-spacing: -0.02em;
 }
 
-/* brand_story */
+
+/* ==================================================
+   PHILOSOPHY
+   BRAND STORY
+================================================== */
+
 .brand_story {
-    height: 100vh;
-    margin-block: 20vh;
+    min-height: 100vh;
+
+    margin-block: 24vh;
+
     display: flex;
     align-items: center;
-    color: var(--w-color);
+
+    color: var(--melt-white);
 }
+
 
 .brand_story .inner {
     position: relative;
+
+    min-height: 650px;
 }
 
 .brand_story .img_box {
-    width: 900px;
-    height: 500px;
-    background: url(../asset/img/tree_banner.jpg);
+    width: 52%;
+    height: 460px;
+
+    background: url(../img/brand_story.png) center / cover no-repeat;
+
     position: absolute;
     right: 0;
-    bottom: 0;
-    border-radius: 40px;
+    bottom: 20px;
+
+    border-radius: 24px;
+    overflow: hidden;
+
+    box-shadow: 0 30px 80px rgba(40, 35, 30, 0.12);
+
+    /* opacity: 90%; */
 }
+
+
+.brand_story .img_box:hover {
+    transform: translateY(-10px);
+
+    filter: brightness(1.04);
+}
+
+
+.brand_story h3 {
+    position: relative;
+
+    z-index: 2;
+}
+
 
 .brand_story .txt_box {
     position: relative;
+
+    z-index: 3;
 }
 
 
-/* best_product */
+/* ==================================================
+   THE ESSENCE
+================================================== */
+
 .best_product {
-    margin-block: 50vh;
+    margin-block: 45vh;
 }
+
 
 .best_product .inner {
     display: flex;
+
     flex-wrap: wrap;
+
     justify-content: space-between;
+
+    align-items: flex-start;
 }
+
 
 .best_product h3 {
     width: 100%;
-    margin-bottom: 100px;
+
+    margin-bottom: 130px;
 }
+
+
+/* LEFT COPY */
 
 .best_product .txt_box {
-    width: 20%;
+    width: 24%;
+
     height: 50vh;
+
     position: sticky;
-    top: 80px;
+
+    top: 120px;
 }
 
+
+/* RIGHT VISUAL GRID */
+
 .best_product .right_box {
-    width: 60%;
-    min-width: 1000px;
-    height: 1620px;
+    width: 66%;
+
+    min-width: 900px;
+
+    height: 1650px;
 }
+
 
 .best_product .right_box ul {
     display: flex;
+
     flex-wrap: wrap;
+
     height: 100%;
+
     justify-content: space-between;
+
     align-content: space-between;
 }
 
+
+/* PRODUCT CARDS */
+
 .best_product .right_box ul li {
-    width: 40%;
+    width: 43%;
     height: 40%;
-    border-radius: 50px;
-    transition: background-color .3s;
-    background: url(../asset/img/fix_imgbox_bg.jpg) center/cover;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    box-shadow:
+        0 30px 80px rgba(20, 20, 20, 0.10);
+
+    transition:
+        transform 0.8s cubic-bezier(.2, .7, .2, 1),
+        filter 0.8s ease;
 }
 
-.best_product .right_box ul li:nth-child(1) {
-    background-image: url(../img/product1.jpg);
-}
-
-.best_product .right_box ul li:nth-child(2) {
-    background-image: url(../img/product2.jpg);
-}
-
-.best_product .right_box ul li:nth-child(3) {
-    background-image: url(../img/product3.jpg);
-}
-
-.best_product .right_box ul li:nth-child(4) {
-    background-image: url(../img/product4.jpg);
-}
 
 .best_product .right_box ul li:hover {
-    background: var(--main-yellow-l);
+    transform: translateY(-12px);
+
+    filter: brightness(1.04);
 }
 
-.best_product .right_box ul li:nth-child(2n) {
-    margin-top: 300px;
+
+/* 이미지 위 그라데이션 */
+
+.best_product .right_box ul li::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.02) 35%,
+            rgba(0, 0, 0, 0.38) 100%
+        );
+
+    opacity: 0.6;
+
+    transition: opacity 0.5s ease;
+
+    pointer-events: none;
 }
+
+
+.best_product .right_box ul li:hover::before {
+    opacity: 0.8;
+}
+
+
+/* PRODUCT IMAGES */
+
+.best_product .right_box ul li:nth-child(1) {
+    background-image: url(../img/img1.png);
+}
+
+
+.best_product .right_box ul li:nth-child(2) {
+    background-image: url(../img/img2.png);
+}
+
+
+.best_product .right_box ul li:nth-child(3) {
+    background-image: url(../img/img3.png);
+}
+
+
+.best_product .right_box ul li:nth-child(4) {
+    background-image: url(../img/img4.png);
+}
+
+
+/* 비대칭 Editorial Layout */
+
+.best_product .right_box ul li:nth-child(2n) {
+    margin-top: 260px;
+}
+
+
+/* CARD TEXT */
 
 .best_product .right_box ul li a {
     width: 100%;
     height: 100%;
+
     display: flex;
+
     flex-direction: column;
-    padding: 30px;
-    color: #000;
+
+    justify-content: flex-end;
+
+    align-items: flex-start;
+
+    position: relative;
+
+    z-index: 2;
+
+    padding: 36px;
+
+    color: var(--melt-white);
 }
 
-.best_product .right_box ul li:hover a {
-    justify-content: center;
-    align-items: center;
-}
 
 .best_product .right_box ul li a strong {
-    font-size: 1.7rem;
-    font-weight: 500;
-    color: #000;
-    line-height: 1.8;
+    font-family: var(--melt-sans);
+
+    font-size: 0.95rem;
+
+    font-weight: 400;
+
+    letter-spacing: 0.16em;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    line-height: 1.5;
+
+    transition: 0.4s;
 }
 
-.best_product .right_box ul li:hover a strong {
-    display: none;
-}
 
 .best_product .right_box ul li a span {
-    font-size: 1.3rem;
+    margin-top: 10px;
+
+    font-family: var(--melt-serif);
+
+    font-size: 2.5rem;
+
+    font-weight: 300;
+
+    letter-spacing: -0.03em;
+
+    color: var(--melt-white);
+
+    transition: 0.4s;
 }
 
-.best_product .right_box ul li:hover a span {
-    font-size: 2.2rem;
-    font-weight: 600;
-    line-height: 2.2;
-}
 
 .best_product .right_box ul li a em {
-    font-family: var(--Roboto-serif);
-    font-size: 1.3rem;
-    display: none;
+    margin-top: 8px;
+
+    font-family: var(--melt-sans);
+
+    font-size: 0.9rem;
+
+    font-style: normal;
+
+    font-weight: 300;
+
+    letter-spacing: 0.08em;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition: 0.4s;
 }
+
 
 .best_product .right_box ul li:hover a em {
-    display: inline;
+    opacity: 1;
+
+    transform: translateY(0);
 }
 
-/* our_business */
+
+.best_product .right_box ul li:hover a span {
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   THE MELT EXPERIENCE
+================================================== */
+
+.our_business {
+    margin-top: 20vh;
+}
+
 
 .our_business h3 {
-    padding: 150px 0;
+    padding: 120px 0 180px;
 }
+
 
 .our_business .list ul li {
     width: 100%;
-    height: 500px;
-    border-radius: 50px;
-    margin-block-start: 10vh;
-    background: #ccc;
-    color: #fff;
-    transition: .6s;
+    height: 560px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    margin-block-start: 12vh;
+
+    color: var(--melt-white);
+
+    background-position: center;
     background-size: cover;
-    background-position: center center;
-    filter: saturate(70%) contrast(80%);
-    transition: .6s;
+    background-repeat: no-repeat;
+
+    box-shadow:
+        0 30px 90px rgba(20, 20, 20, 0.12);
+
+    filter:
+        saturate(85%)
+        contrast(95%);
+
+    transition:
+        transform 0.8s cubic-bezier(.2, .7, .2, 1),
+        filter 0.8s ease;
 }
+
 
 .our_business .list ul li:hover {
-    filter: saturate(100%) contrast(120%);
+    transform: translateY(-8px);
+
+    filter:
+        saturate(100%)
+        contrast(100%);
 }
+
+
+/* EXPERIENCE IMAGE */
 
 .our_business .list ul li:nth-child(1) {
-    background-image: url(../img/B1.jpg);
+    background-image: url(../img/img5.png);
 }
+
 
 .our_business .list ul li:nth-child(2) {
-    background-image: url(../img/B2.jpg);
+    background-image: url(../img/img6.png);
 }
 
+
 .our_business .list ul li:nth-child(3) {
-    background-image: url(../img/B3.jpg);
+    background-image: url(../img/img7.png);
 }
+
+
+/* 이미지 위 텍스트 가독성 */
+
+.our_business .list ul li::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(10, 10, 10, 0) 30%,
+            rgba(10, 10, 10, 0.5) 100%
+        );
+
+    pointer-events: none;
+}
+
 
 .our_business .list ul li a {
     display: flex;
+
     flex-direction: column;
-    padding: 80px;
+
+    justify-content: flex-end;
+
     width: 100%;
     height: 100%;
-    justify-content: flex-end;
+
+    position: relative;
+
+    z-index: 2;
+
+    padding: 70px;
 }
+
 
 .our_business .list ul li a h4 {
-    font-size: 3.5rem;
-    letter-spacing: 1.5px;
-    font-weight: 500;
+    font-family: var(--melt-serif);
+
+    font-size: 5rem;
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    letter-spacing: -0.04em;
 }
+
 
 .our_business .list ul li a p {
-    font-size: 1.5rem;
+    max-width: 650px;
+
+    margin-top: 24px;
+
+    font-family: var(--melt-sans);
+
+    font-size: 1.15rem;
+
     font-weight: 300;
-    line-height: 1.6;
-    margin-top: 20px;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.86);
 }
 
-/* instargram */
+
+/* ==================================================
+   VISUAL ARCHIVE
+================================================== */
 
 .instargram {
-    margin-top: 150px;
-    height: 100vh;
-    color: #fff;
-    font-size: 2rem;
-    font-family: var(--Roboto-serif);
+    min-height: 100vh;
+
+    margin-top: 30vh;
+
+    color: var(--melt-white);
+
+    font-family: var(--melt-sans);
+
     display: flex;
+
     flex-direction: column;
+
     justify-content: center;
 }
+
+
+.instargram > .inner > p {
+    margin-bottom: 25px;
+
+    font-size: 0.95rem;
+
+    font-weight: 400;
+
+    letter-spacing: 0.2em;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
 
 .instargram .list {
     margin: 100px 0;
 }
 
+
 .instargram .list ul {
     display: flex;
+
     justify-content: space-between;
+
+    align-items: center;
+
+    gap: 24px;
 }
+
 
 .instargram .list ul li {
     width: 300px;
-    height: 300px;
+    height: 380px;
+
     border-radius: 20px;
+
     overflow: hidden;
-    transition: .6s;
+
+    box-shadow:
+        0 25px 60px rgba(20, 20, 20, 0.12);
+
+    transition:
+        transform 0.6s cubic-bezier(.2, .7, .2, 1),
+        filter 0.6s ease;
 }
 
-.instargram .list ul li:hover {
-    filter: brightness(80%) contrast(80%);
+
+/* 살짝 다른 높이로 Editorial 느낌 */
+
+.instargram .list ul li:nth-child(2),
+.instargram .list ul li:nth-child(4) {
+    transform: translateY(50px);
 }
+
+
+.instargram .list ul li:hover {
+    filter: brightness(1.06);
+
+    transform: translateY(-8px);
+}
+
+
+.instargram .list ul li:nth-child(2):hover,
+.instargram .list ul li:nth-child(4):hover {
+    transform: translateY(42px);
+}
+
 
 .instargram .list ul li a {
     width: 100%;
     height: 100%;
+
     display: block;
 }
+
 
 .instargram .list ul li a img {
     width: 100%;
     height: 100%;
+
+    display: block;
+
     object-fit: cover;
+
+    transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
+}
+
+
+.instargram .list ul li:hover img {
+    transform: scale(1.04);
+}
+
+footer {
+    background: #eee9e1ed;
+    color: #5e5a55;
+    opacity: 75%;
+}
+
+footer,
+footer a,
+footer .logo,
+footer li,
+footer p {
+    color: #5e5a55;
+}
+
+footer {
+    background: #eee9e1;
+    color: #5e5a55;
+}
+
+header .fix .img_box {
+    background: url(../img/b1.png) center / cover no-repeat;
+}
+
+header .fix .gnb {
+    background: #b9aa9b;
+}
+
+/* 햄버거 메뉴 왼쪽 문구 색상 */
+header .fix .img_box em {
+    color: #6f5847;
+}
+
+header .fix .img_box p {
+    color: #3c2b1f;
 }
