@@ -428,7 +428,7 @@
 
 
 /* =========================
-   PORTFOLIO LINK
+   PORTFOLIO LINK REDESIGN
 ========================= */
 
 .group3 ul {
@@ -440,56 +440,105 @@
   min-height: 38px;
   height: 38px;
   flex-shrink: 0;
+  gap: 6px;
+}
+
+.group3 ul li.project-link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px 70px;
+  align-items: center;
+}
+
+.group3 .project-name {
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .group3 ul li a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 
-  width: 100%;
+  width: 70px;
   height: 38px;
+  flex-shrink: 0;
 
   box-sizing: border-box;
-  padding: 0 18px;
+  padding: 0;
 
-  border-radius: 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
 
   background: rgba(255, 255, 255, 0.20);
-
   color: var(--w-color);
-  font-size: 17px;
+
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
 
   text-decoration: none;
   pointer-events: auto;
 
   transition:
     background 0.25s ease,
+    border 0.25s ease,
     transform 0.25s ease;
 }
 
-/* 화살표 */
-.group3 ul li a span {
-  font-size: 13px;
+/* Site / Proto / Report */
+.group3 ul li .site-btn {
+  background: rgba(130, 130, 227, 0.5);
 }
 
-/* All Projects 강조 */
+/* GUIDE SIGN 빈 공간 */
+.group3 .empty-btn {
+  width: 70px;
+  height: 38px;
+}
+
+/* All Projects */
 .group3 ul li.all-projects a {
-  background: rgba(110, 110, 200, 0.5);
+  width: 100%;
+  height: 42px;
+  justify-content: space-between;
+  padding: 0 18px;
+
+  background: rgba(96, 96, 187, 0.5);
+
+  font-size: 17px;
   font-weight: 500;
+
+  border-radius: 22px;
 }
 
-/* 마우스 hover */
+/* Hover */
 .group3 ul li a:hover {
- background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.32);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  transform: translateX(4px);
+  transform: translateY(-2px);
 }
 
+.group3 ul li .site-btn:hover,
 .group3 ul li.all-projects a:hover {
   background: rgba(110, 110, 200, 0.7);
 }
 
+
+/* Landing 버튼 색상 */
+.group3 ul li .landing-btn {
+  background: rgba(255, 255, 255, 0.5);
+  color: #7774bc;
+  font-weight: 500;
+  border: 1px solid #ffffff;
+}
+
+/* Landing 버튼 hover */
+.group3 ul li .landing-btn:hover {
+  background: #ffffff;
+  color: #7774bc;
+  border: 1px solid #7774bc;
+}
 
 /* =========================================
    GOOEY CURSOR
